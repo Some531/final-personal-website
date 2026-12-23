@@ -4,8 +4,8 @@ import { skillGroups } from "@/content/skills";
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills" from="left">
-      <SkillBoard groups={skillGroups} />
+    <Section id="skills" title="Skills" hideTitle from="left">
+      <SkillBoard title="Skills" groups={skillGroups} />
     </Section>
   );
 }

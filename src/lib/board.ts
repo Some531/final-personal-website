@@ -8,6 +8,8 @@ type Chip = {
   y: number;
   height: number;
 };
+/** The microcontroller at the top, with the section's title printed on it. */
+type Controller = Rect & { title: string };
 type Rect = { x: number; y: number; width: number; height: number };
 type Part = Point & { kind: "resistor" | "capacitor"; upright?: boolean };
 /** A trace from one skill's pin. `to` is set if it ends at another skill. */
@@ -16,6 +18,7 @@ type Net = { from: string; to?: string; points: Point[] };
 export type Board = {
   height: number;
   outline: string;
+  controller: Controller;
   chips: Chip[];
   pins: Rect[];
   nets: Net[];
@@ -50,6 +53,25 @@ function rightPin(chip: Chip, row: number): Point {
   return { x: chip.x + CHIP_WIDTH + PIN, y: rowY(chip, row) };
 }
 
+const CONTROLLER_HEIGHT = 76;
+
+/** Pins on all four sides, evenly spaced from the middle of each. */
+function controllerPins({ x, y, width, height }: Controller): Rect[] {
+  const pins: Rect[] = [];
+  for (let at = 10; at < height; at += 14) {
+    for (const side of [x - PIN, x + width]) {
+      pins.push({ x: side, y: y + at - 3.5, width: PIN, height: 7 });
+    }
+  }
+  const margin = (width - 14 * Math.floor((width - 20) / 14)) / 2;
+  for (let at = margin; at <= width - margin; at += 14) {
+    for (const side of [y - PIN, y + height]) {
+      pins.push({ x: x + at - 3.5, y: side, width: 7, height: PIN });
+    }
+  }
+  return pins;
+}
+
 /** Pins on all four sides. Every skill has one at each end of its row. */
 function pinsFor(chip: Chip): Rect[] {
   const pins: Rect[] = [];
@@ -66,26 +88,50 @@ function pinsFor(chip: Chip): Rect[] {
   return pins;
 }
 
-/** A few traces that leave the top and bottom of a chip for a nearby via. */
-function stubsFor(chip: Chip): Point[][] {
+// The pins with a trace to a via, counted along the 13 on each edge. They are
+// the same on every chip, and even on both sides of its middle.
+const TOP_STUBS = [
+  { pin: 2, length: 12 },
+  { pin: 6, length: 18 },
+  { pin: 10, length: 12 },
+];
+const BOTTOM_STUBS = [
+  { pin: 3, length: 42 },
+  { pin: 9, length: 42 },
+];
+
+function pinX(chip: Chip, pin: number) {
+  return chip.x + 14 + pin * 14;
+}
+
+/** `taken` lists the pins on top that already have another trace. */
+function stubsFor(chip: Chip, taken: number[] = []): Point[][] {
   const top = chip.y - PIN;
   const bottom = chip.y + chip.height + PIN;
   return [
-    [1, top, -12],
-    [2, top, -20],
-    [6, top, -12],
-    [11, top, -18],
-    [3, bottom, 12],
-    [4, bottom, 20],
-    [9, bottom, 12],
-    [12, bottom, 18],
-  ].map(([pin, y, length]) => {
-    const x = chip.x + 14 + pin * 14;
+    ...TOP_STUBS.filter(({ pin }) => !taken.includes(pin)).map(({ pin, length }) => ({ pin, y: top, end: top - length })),
+    ...BOTTOM_STUBS.map(({ pin, length }) => ({
+      pin,
+      y: bottom,
+      end: bottom + length,
+    })),
+  ].map(({ pin, y, end }) => {
+    const x = pinX(chip, pin);
     return [
       { x, y },
-      { x, y: y + length },
+      { x, y: end },
     ];
   });
+}
+
+/** One capacitor and one resistor, each on a trace below the chip. */
+function partsFor(chip: Chip): Part[] {
+  return BOTTOM_STUBS.map(({ pin }, index) => ({
+    x: pinX(chip, pin),
+    y: chip.y + chip.height + PIN + 19,
+    kind: index === 0 ? "capacitor" : "resistor",
+    upright: true,
+  }));
 }
 
 function rows(chip: Chip) {
@@ -115,15 +161,13 @@ function joinConnector(chip: Chip, connectorX: number): Net[] {
   });
 }
 
-/** Every other trace to the connector passes through a resistor. */
+/** Every trace to the connector passes through a capacitor. */
 function inlineParts(nets: Net[]): Part[] {
-  return nets
-    .filter((_, index) => index % 2 === 0)
-    .map(({ points: [start, end] }) => ({
-      x: (start.x + end.x) / 2,
-      y: start.y,
-      kind: "capacitor",
-    }));
+  return nets.map(({ points: [start, end] }) => ({
+    x: (start.x + end.x) / 2,
+    y: start.y,
+    kind: "capacitor",
+  }));
 }
 
 function createFingers(from: number, to: number, y: number): Rect[] {
@@ -145,33 +189,63 @@ function createOutline(right: number, height: number, stripEnd: number) {
 }
 
 /** The board for wide screens: chips in two columns and two rows. */
-export function createWideBoard(groups: SkillGroup[]): Board {
+export function createWideBoard(title: string, groups: SkillGroup[]): Board {
   const [a, b, c, d] = groups;
+  const controller: Controller = {
+    title,
+    x: 249,
+    y: 30,
+    width: 220,
+    height: CONTROLLER_HEIGHT,
+  };
+  const upper = controller.y + controller.height + 58;
   const lower =
-    64 + 48 + Math.max(a.skills.length, b.skills.length) * ROW_HEIGHT + 92;
-  const topLeft = createChip(a, 96, 52);
-  const topRight = createChip(b, 412, 66);
+    upper + 60 + Math.max(a.skills.length, b.skills.length) * ROW_HEIGHT + 92;
+  const topLeft = createChip(a, 96, upper);
+  const topRight = createChip(b, 412, upper + 14);
   const bottomLeft = createChip(c, 96, lower);
   const bottomRight = createChip(d, 412, lower);
   const chips = [topLeft, topRight, bottomLeft, bottomRight];
-  const bottom =
-    lower + 48 + Math.max(c.skills.length, d.skills.length) * ROW_HEIGHT + 62;
+  const bottom = lower + Math.max(bottomLeft.height, bottomRight.height) + 62;
   const height = bottom + FINGER_HEIGHT + 8;
   const connectorX = 692;
 
+  // From each side of the controller, over and down to the chip below. The
+  // higher trace goes further out, so they don't cross.
+  const fromController: Net[] = [
+    { chip: topLeft, pin: 2, row: 24 },
+    { chip: topLeft, pin: 6, row: 52 },
+    { chip: topRight, pin: 10, row: 24 },
+    { chip: topRight, pin: 6, row: 52 },
+  ].map(({ chip, pin, row }) => {
+    const x = pinX(chip, pin);
+    const y = controller.y + row;
+    const start =
+      chip === topLeft
+        ? controller.x - PIN
+        : controller.x + controller.width + PIN;
+    return {
+      from: title,
+      points: [
+        { x: start, y },
+        { x, y },
+        { x, y: chip.y - PIN },
+      ],
+    };
+  });
   const across: Net[] = rows(topLeft)
     .filter(({ row }) => row < topRight.skills.length)
     .map(({ skill, row }) => {
       const start = rightPin(topLeft, row);
       const end = leftPin(topRight, row);
-      const middle = (start.x + end.x) / 2;
+      const bend = (start.x + end.x) / 2;
       return {
         from: skill,
         to: topRight.skills[row],
         points: [
           start,
-          { x: middle, y: start.y },
-          { x: middle, y: end.y },
+          { x: bend, y: start.y },
+          { x: bend, y: end.y },
           end,
         ],
       };
@@ -186,36 +260,28 @@ export function createWideBoard(groups: SkillGroup[]): Board {
     ...joinConnector(topRight, connectorX),
     ...joinConnector(bottomRight, connectorX),
   ];
-  const between = topLeft.y + topLeft.height + 48;
-  const below = bottom - 26;
 
   return {
     height,
     outline: createOutline(704, height, 646),
+    controller,
     chips,
-    pins: chips.flatMap(pinsFor),
+    pins: [...controllerPins(controller), ...chips.flatMap(pinsFor)],
     nets: [
+      ...fromController,
       ...across,
       ...downLeft,
       ...toConnector,
       ...dropToFingers(bottomLeft, "right", 312, bottom),
       ...dropToFingers(bottomRight, "left", 396, bottom),
     ],
-    stubs: chips.flatMap(stubsFor),
-    parts: [
-      ...inlineParts(toConnector),
-      { x: 210, y: between, kind: "capacitor" },
-      { x: 330, y: between - 6, kind: "capacitor" },
-      { x: 374, y: between + 8, kind: "resistor", upright: true },
-      { x: 510, y: between + 6, kind: "resistor" },
-      { x: 656, y: between + 6, kind: "capacitor", upright: true },
-      { x: 340, y: 30, kind: "resistor" },
-      { x: 384, y: 38, kind: "capacitor" },
-      { x: 660, y: 34, kind: "resistor" },
-      { x: 205, y: below, kind: "resistor" },
-      { x: 505, y: below, kind: "capacitor" },
-      { x: 656, y: below - 12, kind: "capacitor", upright: true },
+    stubs: [
+      ...stubsFor(topLeft, [2, 6]),
+      ...stubsFor(topRight, [6, 10]),
+      ...stubsFor(bottomLeft),
+      ...stubsFor(bottomRight),
     ],
+    parts: [...inlineParts(toConnector), ...chips.flatMap(partsFor)],
     fingers: createFingers(24, 636, bottom),
     connector: {
       x: connectorX,
@@ -227,28 +293,53 @@ export function createWideBoard(groups: SkillGroup[]): Board {
 }
 
 /** The board for narrow screens: chips in a single column. */
-export function createNarrowBoard(groups: SkillGroup[]): Board {
+export function createNarrowBoard(title: string, groups: SkillGroup[]): Board {
   const connectorX = 334;
   const chips: Chip[] = [];
-  let y = 48;
+  const controller: Controller = {
+    title,
+    x: 82,
+    y: 30,
+    width: CHIP_WIDTH,
+    height: CONTROLLER_HEIGHT,
+  };
+  let y = controller.y + controller.height + 50;
   for (const group of groups) {
-    const chip = createChip(group, 78, y);
+    const chip = createChip(group, 82, y);
     chips.push(chip);
-    y += chip.height + 72;
+    y += chip.height + 90;
   }
   const last = chips[chips.length - 1];
-  const bottom = last.y + last.height + 48;
+  const bottom = last.y + last.height + 64;
   const height = bottom + FINGER_HEIGHT + 8;
+  const joinedPins = TOP_STUBS.map(({ pin }) => pin);
+  const fromController: Net[] = joinedPins.map((pin) => {
+    const x = pinX(chips[0], pin);
+    return {
+      from: title,
+      points: [
+        { x, y: controller.y + controller.height + PIN },
+        { x, y: chips[0].y - PIN },
+      ],
+    };
+  });
   const toConnector = chips.flatMap((chip) => joinConnector(chip, connectorX));
 
   return {
     height,
     outline: createOutline(346, height, 298),
+    controller,
     chips,
-    pins: chips.flatMap(pinsFor),
-    nets: [...toConnector, ...dropToFingers(last, "left", 60, bottom)],
+    pins: [...controllerPins(controller), ...chips.flatMap(pinsFor)],
+    nets: [
+      ...fromController,
+      ...toConnector,
+      ...dropToFingers(last, "left", 60, bottom),
+    ],
     stubs: [
-      ...chips.flatMap(stubsFor),
+      ...chips.flatMap((chip, index) =>
+        stubsFor(chip, index === 0 ? joinedPins : []),
+      ),
       ...chips.slice(0, -1).flatMap((chip) =>
         rows(chip).map(({ row }) => {
           const pin = leftPin(chip, row);
@@ -256,17 +347,7 @@ export function createNarrowBoard(groups: SkillGroup[]): Board {
         }),
       ),
     ],
-    parts: [
-      ...inlineParts(toConnector),
-      ...chips.slice(0, -1).flatMap((chip): Part[] => {
-        const gap = chip.y + chip.height + 36;
-        return [
-          { x: 38, y: gap, kind: "capacitor" },
-          { x: 178, y: gap, kind: "resistor" },
-          { x: 308, y: gap, kind: "capacitor", upright: true },
-        ];
-      }),
-    ],
+    parts: [...inlineParts(toConnector), ...chips.flatMap(partsFor)],
     fingers: createFingers(24, 288, bottom),
     connector: {
       x: connectorX,

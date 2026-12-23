@@ -73,7 +73,7 @@ body {
   }
 }
 
-/* A plated mounting hole in each corner of a project card. */
+/* A plated mounting hole in each corner of a card. */
 .pcb-card {
   --hole: radial-gradient(
     circle,
@@ -92,7 +92,7 @@ body {
 }
 
 /* Used by components/ui/SkillBoard.tsx. A skill's traces light up while the
-   mouse is over it, and pulses run along them if motion is welcome. */
+   mouse is over it. */
 .board-row {
   fill: transparent;
 }
@@ -101,21 +101,21 @@ body {
   fill: var(--color-muted);
 }
 
-.board-lit,
-.board-pulse {
+.board-lit {
   fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
   opacity: 0;
   pointer-events: none;
 }
 
-.board-lit {
-  stroke: var(--color-accent);
-  stroke-width: 2;
-}
-
+/* One dash, held out of sight until BoardPulses.tsx moves it. */
 .board-pulse {
+  fill: none;
   stroke-linecap: round;
   stroke-dasharray: 22 9999;
+  stroke-dashoffset: 30px;
+  pointer-events: none;
 }
 
 .board-skill:hover {
@@ -132,13 +132,60 @@ body {
   }
 }
 
-@keyframes board-pulse {
-  from {
-    stroke-dashoffset: 22px;
-  }
-  to {
-    stroke-dashoffset: calc(var(--length) * -1px);
-  }
+/* Used by components/ui/ContactTiles.tsx. */
+.tile {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+  stroke-opacity: 0.35;
+  /* Slow to fade, so the mouse leaves a trail. */
+  transition: fill-opacity 900ms ease-out;
+}
+
+.tile-top {
+  fill-opacity: 0.24;
+}
+
+.tile-left {
+  fill-opacity: 0.13;
+}
+
+.tile-right {
+  fill-opacity: 0.05;
+}
+
+.tile-field {
+  opacity: 0.6;
+  mask: radial-gradient(closest-side, black 50%, transparent);
+}
+
+.tile-field .tile:hover {
+  fill-opacity: 0.8;
+  transition-duration: 0ms;
+}
+
+.tile-backing {
+  fill: var(--color-background);
+}
+
+.tile-link {
+  outline: none;
+  transition: transform 250ms ease-out;
+}
+
+.tile-link .tile {
+  stroke-opacity: 1;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition-duration: 250ms;
+}
+
+.tile-link:is(:hover, :focus-visible) .tile {
+  fill-opacity: 0.45;
+}
+
+.tile-link:focus-visible .tile {
+  stroke: var(--color-foreground);
+  stroke-width: 4;
 }
 
 /* Used by components/ui/Timeline.tsx. The dots are vias: copper until their
@@ -194,17 +241,16 @@ body {
     }
   }
 
+  .tile-link:is(:hover, :focus-visible) {
+    transform: translate(var(--out-x), var(--out-y));
+  }
+
   .timeline-panel {
     animation: drop-down 300ms ease-out;
   }
 
   html {
     scroll-behavior: smooth;
-  }
-
-  .board-skill:hover .board-pulse {
-    opacity: 1;
-    animation: board-pulse var(--duration) linear infinite;
   }
 
   /* Used by components/ui/Reveal.tsx */

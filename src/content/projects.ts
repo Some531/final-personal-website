@@ -1,38 +1,83 @@
 export type Project = {
   title: string;
+  date: string;
   summary: string;
-  technologies: string[];
-  repository: string;
-  demo?: string;
-  date?: string;
   award?: string;
   role?: string;
+  technologies?: string[];
+  repository: string;
+  demo?: string;
 };
 
-// The first project is featured at full width.
-export const projects: Project[] = [
+export type ProjectPeriod = { id: string; label: string; projects: Project[] };
+
+// One dot each along the bar. Everything is in order, oldest first.
+export const projectPeriods: ProjectPeriod[] = [
   {
-    title: "Bomb Defusal Game",
-    date: "August 2026",
-    award: "Best First Year's Prize, UQCS Hackathon",
-    summary:
-      "A bomb defusal game that connects custom electronics to a software interface, including a capacitor-triggered mechanism that ends the game. Our team of four built it within the 50-hour deadline.",
-    role: "I worked on the game's code.",
-    technologies: ["Python", "C++", "Arduino"],
-    repository: "https://github.com/Some531/uqcs-hackathon",
+    id: "pre-2026",
+    label: "Pre-2026",
+    projects: [
+      {
+        title: "Journey to the Sun",
+        date: "2022",
+        summary:
+          "Picked up a love for coding and game design by making this game.",
+        repository: "https://github.com/Some531/journey-to-the-sun/",
+      },
+      {
+        title: "Aussie Animal Rescue",
+        date: "2023",
+        summary:
+          "Worked on the animation for a game that raises awareness of endangered species.",
+        technologies: ["Python", "Pygame"],
+        repository: "https://github.com/Some531/aussie-animal-rescue",
+      },
+      {
+        title: "Marine Mayhem: Magma Meltdown",
+        date: "2024",
+        summary: "Made a game that raises awareness of rising sea levels.",
+        technologies: ["Python", "Pygame"],
+        repository: "https://github.com/Some531/marine-mayhem-magma-meltdown",
+      },
+      {
+        title: "EcoFishing Explorers",
+        date: "2025",
+        summary:
+          "Made a game that raises awareness of the impacts of overfishing.",
+        repository: "https://github.com/Some531/ecofishing-explorers",
+      },
+      {
+        title: "Personal Finance Tracker",
+        date: "December 2025",
+        summary:
+          "A multi-user app for logging income and expenses, with filters, summary charts and CSV export.",
+        technologies: ["React", "Next.js", "Supabase"],
+        repository: "https://github.com/Some531/finance-tracker",
+      },
+    ],
   },
   {
-    title: "2D Linear Algebra Visualiser",
-    summary: "A visualisation tool for 2D vectors and linear algebra.",
-    technologies: ["Next.js", "TypeScript", "Canvas"],
-    repository: "https://github.com/Some531/2d-linear-algebra-visualiser",
-    demo: "https://some531-2d-linear-algebra-visualiser.vercel.app/",
-  },
-  {
-    title: "Personal Finance Tracker",
-    summary:
-      "A multi-user app for logging income and expenses, with filters, summary charts and CSV export.",
-    technologies: ["React", "Next.js", "Supabase"],
-    repository: "https://github.com/Some531/finance-tracker",
+    id: "2026",
+    label: "2026",
+    projects: [
+      {
+        title: "2D Linear Algebra Visualiser",
+        date: "January 2026",
+        summary: "A visualisation tool for 2D vectors and linear algebra.",
+        technologies: ["Next.js", "TypeScript", "Canvas"],
+        repository: "https://github.com/Some531/2d-linear-algebra-visualiser",
+        demo: "https://some531-2d-linear-algebra-visualiser.vercel.app/",
+      },
+      {
+        title: "Bomb Defusal Game",
+        date: "August 2026",
+        award: "Best First Year's Prize, UQCS Hackathon",
+        summary:
+          "A bomb defusal game that connects custom electronics to a software interface, including a capacitor-triggered mechanism that ends the game. Our team of four built it within the 50-hour deadline.",
+        role: "I worked on the game's code.",
+        technologies: ["Python", "C++", "Arduino"],
+        repository: "https://github.com/Some531/uqcs-hackathon",
+      },
+    ],
   },
 ];
