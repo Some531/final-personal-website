@@ -88,7 +88,7 @@ export function SparkCard({ children }: { children: React.ReactNode }) {
   return (
     <article
       onPointerEnter={spark}
-      className="relative h-full rounded-lg border border-border bg-surface p-6 transition-colors hover:border-accent sm:p-8"
+      className="pcb-card relative h-full rounded-lg border border-border bg-surface p-6 transition-colors hover:border-accent sm:p-8"
     >
       <canvas
         ref={ref}

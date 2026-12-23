@@ -8,17 +8,17 @@ type SectionProps = {
   children: React.ReactNode;
 };
 
-/** Shared layout for every section: heading on the left, content on the right. */
+/** Shared layout for every section: the heading, with the content below it. */
 export function Section({ id, title, from, children }: SectionProps) {
   const content = (
-    <div className="grid gap-8 md:grid-cols-[12rem_1fr] md:gap-12">
+    <div>
       <h2
         id={`${id}-title`}
-        className="text-2xl font-semibold tracking-tight"
+        className="mb-8 text-3xl font-semibold tracking-tight sm:mb-10 sm:text-4xl"
       >
         {title}
       </h2>
-      <div>{children}</div>
+      {children}
     </div>
   );
 
@@ -26,7 +26,7 @@ export function Section({ id, title, from, children }: SectionProps) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-24 border-t border-border py-20 sm:scroll-mt-14 sm:py-28"
+      className="scroll-mt-24 border-t border-border py-16 sm:scroll-mt-14 sm:py-24"
     >
       {from ? <Reveal from={from}>{content}</Reveal> : content}
     </section>

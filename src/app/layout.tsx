@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { PcbTraces } from "@/components/ui/PcbTraces";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,7 +23,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
-      <body className="min-h-dvh font-sans antialiased">
+      <body className="relative min-h-dvh font-sans antialiased">
+        <PcbTraces />
         <Navbar />
         {children}
         <Footer />

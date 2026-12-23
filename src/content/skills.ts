@@ -1,7 +1,7 @@
 export type SkillGroup = { title: string; skills: string[] };
 
 export const skillGroups: SkillGroup[] = [
-  { title: "Languages", skills: ["Python", "C++", "TypeScript", "JavaScript"] },
+  { title: "Languages", skills: ["Python", "Java", "TypeScript", "JavaScript"] },
   { title: "Web", skills: ["React", "Next.js", "Tailwind CSS", "Supabase"] },
   { title: "Tools", skills: ["Git", "GitHub", "Vercel"] },
   {

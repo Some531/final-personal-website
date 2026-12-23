@@ -225,7 +225,7 @@ export function ElectricField() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 size-full"
+      className="electric-field pointer-events-none absolute inset-0 size-full"
     />
   );
 }

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" fill="none" stroke="#000" stroke-width="2">
+  <path d="M36 0V90L60 114V330L36 354V640
+    M52 0V83L76 107V337L52 361V640
+    M68 0V76L92 100V344L68 368V640
+    M112 0V200L128 216V470L112 486V640
+    M60 230L36 254V290
+    M112 540L92 560V590
+    M176 0V120L200 144V250
+    M176 640V520L200 496V390
+    M192 0V113L216 137V250
+    M192 640V527L216 503V390
+    M232 250V180L264 148V60
+    M248 390V450L280 482V560
+    M312 0V280L344 312V500L312 532V640
+    M328 0V273L360 305V507L328 539V640
+    M400 0V160L376 184V400L400 424V640
+    M376 260L408 228V200
+    M440 0V300L424 316V560L440 576V640"/>
+  <circle cx="36" cy="296" r="5" stroke-width="3"/>
+  <circle cx="92" cy="596" r="5" stroke-width="3"/>
+  <circle cx="264" cy="54" r="5" stroke-width="3"/>
+  <circle cx="280" cy="566" r="5" stroke-width="3"/>
+  <circle cx="408" cy="194" r="5" stroke-width="3"/>
+  <rect x="192" y="272" width="64" height="96" rx="3"/>
+  <circle cx="202" cy="282" r="3"/>
+  <rect x="196" y="250" width="8" height="16" fill="#000" stroke="none"/>
+  <rect x="196" y="374" width="8" height="16" fill="#000" stroke="none"/>
+  <rect x="212" y="250" width="8" height="16" fill="#000" stroke="none"/>
+  <rect x="212" y="374" width="8" height="16" fill="#000" stroke="none"/>
+  <rect x="228" y="250" width="8" height="16" fill="#000" stroke="none"/>
+  <rect x="228" y="374" width="8" height="16" fill="#000" stroke="none"/>
+  <rect x="244" y="250" width="8" height="16" fill="#000" stroke="none"/>
+  <rect x="244" y="374" width="8" height="16" fill="#000" stroke="none"/>
+  <!-- Not drawn. The routes pulses take, read by BoardCurrent.tsx. Each one
+       follows the traces above, and may run on into the next tile. -->
+  <path id="routes" visibility="hidden" d="M36 0V90L60 114V330L36 354V640
+    M52 0V83L76 107V337L52 361V640
+    M68 0V76L92 100V344L68 368V640
+    M112 0V200L128 216V470L112 486V640
+    M312 0V280L344 312V500L312 532V640
+    M328 0V273L360 305V507L328 539V640
+    M400 0V160L376 184V400L400 424V640
+    M440 0V300L424 316V560L440 576V640
+    M200 390V496L176 520V760L200 784V890
+    M216 390V503L192 527V753L216 777V890
+    M264 60V148L232 180V250
+    M248 390V450L280 482V560"/>
+</svg>

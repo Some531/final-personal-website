@@ -8,6 +8,10 @@
   --color-foreground: #f4f7fb;
   --color-muted: #a9b8cc;
   --color-accent: #7fb2f0;
+  --color-copper: #c98f5a;
+  --color-trace: #42618c;
+  --color-cyan: #5fe0dc;
+  --color-violet: #a48bf5;
 }
 
 @theme inline {
@@ -34,6 +38,146 @@ body {
   display: none;
 }
 
+/* Used by components/ui/ChargedText.tsx. The glow waits off to the side
+   until the mouse sets its position. */
+.charged-text {
+  background: radial-gradient(
+    circle 14rem at var(--charge-x, -20rem) var(--charge-y, -20rem),
+    var(--color-accent) 15%,
+    var(--color-foreground)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Used by components/ui/PcbTraces.tsx. One tile of traces, repeated down the
+   page. It is a mask, so the colour is set here. */
+.pcb-traces {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+  background: var(--color-foreground);
+  /* 50% centres the 30rem tile; 47rem more puts it beside the 64rem content. */
+  mask: url("/pcb-traces.svg") calc(50% + 47rem) 0 / 30rem 40rem repeat-y;
+}
+
+/* Where the traces are showing, the hero's field fades out to make way. */
+@media (width >= 80rem) {
+  .electric-field {
+    mask: linear-gradient(
+      90deg,
+      transparent calc(50% - 34rem),
+      black calc(50% - 28rem) calc(50% + 28rem),
+      transparent calc(50% + 34rem)
+    );
+  }
+}
+
+/* A plated mounting hole in each corner of a project card. */
+.pcb-card {
+  --hole: radial-gradient(
+    circle,
+    var(--color-background) 2.5px,
+    var(--color-copper) 3px 5px,
+    transparent 5.5px
+  );
+  background-image: var(--hole), var(--hole), var(--hole), var(--hole);
+  background-position:
+    0.4rem 0.4rem,
+    calc(100% - 0.4rem) 0.4rem,
+    0.4rem calc(100% - 0.4rem),
+    calc(100% - 0.4rem) calc(100% - 0.4rem);
+  background-size: 12px 12px;
+  background-repeat: no-repeat;
+}
+
+/* Used by components/ui/SkillBoard.tsx. A skill's traces light up while the
+   mouse is over it, and pulses run along them if motion is welcome. */
+.board-row {
+  fill: transparent;
+}
+
+.board-label {
+  fill: var(--color-muted);
+}
+
+.board-lit,
+.board-pulse {
+  fill: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.board-lit {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.board-pulse {
+  stroke-linecap: round;
+  stroke-dasharray: 22 9999;
+}
+
+.board-skill:hover {
+  .board-row {
+    fill: var(--color-surface);
+  }
+
+  .board-label {
+    fill: var(--color-foreground);
+  }
+
+  .board-lit {
+    opacity: 0.8;
+  }
+}
+
+@keyframes board-pulse {
+  from {
+    stroke-dashoffset: 22px;
+  }
+  to {
+    stroke-dashoffset: calc(var(--length) * -1px);
+  }
+}
+
+/* Used by components/ui/Timeline.tsx. The dots are vias: copper until their
+   year is open, then lit. */
+.timeline-wire {
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.timeline-dot {
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 5px solid var(--color-copper);
+  border-radius: 50%;
+  background: var(--color-background);
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+}
+
+.timeline-year:hover .timeline-dot {
+  box-shadow: 0 0 0.75rem var(--color-copper);
+}
+
+.timeline-year[aria-expanded="true"] .timeline-dot {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 1rem var(--color-accent);
+}
+
+@keyframes drop-down {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
 @keyframes charge {
   from {
     transform: scaleX(0);
@@ -50,8 +194,17 @@ body {
     }
   }
 
+  .timeline-panel {
+    animation: drop-down 300ms ease-out;
+  }
+
   html {
     scroll-behavior: smooth;
+  }
+
+  .board-skill:hover .board-pulse {
+    opacity: 1;
+    animation: board-pulse var(--duration) linear infinite;
   }
 
   /* Used by components/ui/Reveal.tsx */
