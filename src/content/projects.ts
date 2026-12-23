@@ -2,10 +2,11 @@ export type Project = {
   title: string;
   date: string;
   summary: string;
-  award?: string;
-  role?: string;
+  /** The hackathon it was made at, with any award. */
+  event?: string;
   technologies?: string[];
-  repository: string;
+  /** Leave out if the code is private. */
+  repository?: string;
   demo?: string;
 };
 
@@ -47,6 +48,14 @@ export const projectPeriods: ProjectPeriod[] = [
         repository: "https://github.com/Some531/ecofishing-explorers",
       },
       {
+        title: "2D Linear Algebra Visualiser",
+        date: "2025",
+        summary: "A visualisation tool for 2D vectors and linear algebra.",
+        technologies: ["Next.js", "TypeScript", "Canvas"],
+        repository: "https://github.com/Some531/2d-linear-algebra-visualiser",
+        demo: "https://some531-2d-linear-algebra-visualiser.vercel.app/",
+      },
+      {
         title: "Personal Finance Tracker",
         date: "December 2025",
         summary:
@@ -61,22 +70,38 @@ export const projectPeriods: ProjectPeriod[] = [
     label: "2026",
     projects: [
       {
-        title: "2D Linear Algebra Visualiser",
-        date: "January 2026",
-        summary: "A visualisation tool for 2D vectors and linear algebra.",
-        technologies: ["Next.js", "TypeScript", "Canvas"],
-        repository: "https://github.com/Some531/2d-linear-algebra-visualiser",
-        demo: "https://some531-2d-linear-algebra-visualiser.vercel.app/",
+        title: "Grap Smack!",
+        date: "May 2026",
+        event: "UQCS GameJam Hackathon",
+        summary:
+          "An omnidirectional adventure game that puts a unique twist on the typical platformer: grappling mechanics.",
+        technologies: ["Unity", "C#"],
+        repository: "https://github.com/Some531/ditoswobe",
+      },
+      {
+        title: "PhilAIert",
+        date: "August 2026",
+        event: "UQ Business School Tech4Change Hackathon",
+        summary:
+          "A detection map that gives emergency warnings about natural hazards.",
+        technologies: ["Swift"],
+        repository: "https://github.com/Some531/linkedin-larpers",
       },
       {
         title: "Bomb Defusal Game",
         date: "August 2026",
-        award: "Best First Year's Prize, UQCS Hackathon",
+        event: "Best First Year's Prize, UQCS Hackathon",
         summary:
           "A bomb defusal game that connects custom electronics to a software interface, including a capacitor-triggered mechanism that ends the game. Our team of four built it within the 50-hour deadline.",
-        role: "I worked on the game's code.",
         technologies: ["Python", "C++", "Arduino"],
         repository: "https://github.com/Some531/uqcs-hackathon",
+      },
+      {
+        title: "Loose Change",
+        date: "August 2026",
+        event: "Semi-finalists, UQIES Weekend of Startups Hackathon",
+        summary:
+          "A budgeting app for everyday people, with personalised recommendations.",
       },
     ],
   },

@@ -63,34 +63,37 @@ export function Timeline({ periods }: { periods: ProjectPeriod[] }) {
               <li key={project.title}>
                 <p className="text-sm text-muted">{project.date}</p>
                 <h3 className="mt-2 text-xl font-semibold">{project.title}</h3>
-                {project.award && (
-                  <p className="mt-1 text-accent">{project.award}</p>
+                {project.event && (
+                  <p className="mt-1 text-accent">{project.event}</p>
                 )}
                 <p className="mt-3 max-w-2xl leading-relaxed text-muted">
                   {project.summary}
                 </p>
-                {project.role && <p className="mt-3">{project.role}</p>}
                 {project.technologies && (
                   <p className="mt-3 text-sm text-muted">
                     Built with {project.technologies.join(", ")}
                   </p>
                 )}
-                <p className="mt-5 flex gap-6">
-                  <TextLink
-                    href={project.repository}
-                    label={`Code for ${project.title}`}
-                  >
-                    Code
-                  </TextLink>
-                  {project.demo && (
-                    <TextLink
-                      href={project.demo}
-                      label={`Live demo of ${project.title}`}
-                    >
-                      Live demo
-                    </TextLink>
-                  )}
-                </p>
+                {(project.repository || project.demo) && (
+                  <p className="mt-5 flex gap-6">
+                    {project.repository && (
+                      <TextLink
+                        href={project.repository}
+                        label={`Code for ${project.title}`}
+                      >
+                        Code
+                      </TextLink>
+                    )}
+                    {project.demo && (
+                      <TextLink
+                        href={project.demo}
+                        label={`Live demo of ${project.title}`}
+                      >
+                        Live demo
+                      </TextLink>
+                    )}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

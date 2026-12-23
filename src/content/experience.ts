@@ -2,20 +2,11 @@ export type Experience = {
   title: string;
   organisation: string;
   period: string;
-  points: string[];
+  points?: string[];
 };
 
-// Newest first.
+// Oldest first, by when each one started.
 export const experience: Experience[] = [
-  {
-    title: "First Year Representative and General Executive",
-    organisation: "UQ Nepalese Club",
-    period: "May 2026 – Present",
-    points: [
-      "Help plan and run the club's cultural and social events.",
-      "Represent first-year students on the executive committee.",
-    ],
-  },
   {
     title: "Software Engineering Intern",
     organisation: "activATAR",
@@ -25,5 +16,24 @@ export const experience: Experience[] = [
       "Developed a farming minigame on Supabase, with row-level security protecting each user's data.",
       "Improved frontend responsiveness through memoisation and structured state management.",
     ],
+  },
+  {
+    title: "First Year Representative and General Executive",
+    organisation: "UQ Nepalese Club",
+    period: "May – October 2026",
+    points: [
+      "Helped plan and run the club's cultural and social events.",
+      "Represented first-year students on the executive committee.",
+    ],
+  },
+  {
+    title: "Avionics Engineer",
+    organisation: "UQ Space",
+    period: "September 2026 – Present",
+  },
+  {
+    title: "Secretary",
+    organisation: "UQ Nepalese Club",
+    period: "October 2026 – Present",
   },
 ];

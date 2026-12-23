@@ -6,7 +6,7 @@ import { experience } from "@/content/experience";
 export function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <ol className="grid gap-6 md:grid-cols-2">
+      <ol className="space-y-6">
         {experience.map((item, index) => (
           <li key={`${item.organisation}-${item.title}`}>
             <Reveal from={index % 2 === 0 ? "left" : "right"}>
@@ -14,11 +14,13 @@ export function Experience() {
                 <p className="text-sm text-muted">{item.period}</p>
                 <h3 className="mt-2 text-xl font-semibold">{item.title}</h3>
                 <p className="mt-1 text-accent">{item.organisation}</p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted">
-                  {item.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+                {item.points && (
+                  <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+                    {item.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                )}
               </SparkCard>
             </Reveal>
           </li>
