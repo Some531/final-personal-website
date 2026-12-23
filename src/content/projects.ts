@@ -22,21 +22,22 @@ export const projectPeriods: ProjectPeriod[] = [
         title: "Journey to the Sun",
         date: "2022",
         summary:
-          "Picked up a love for coding and game design by making this game.",
+          "A game about an astronaut dog dodging obstacles through space to reach the Sun.",
         repository: "https://github.com/Some531/journey-to-the-sun/",
       },
       {
         title: "Aussie Animal Rescue",
         date: "2023",
         summary:
-          "Worked on the animation for a game that raises awareness of endangered species.",
+          "A multi-level story game raising awareness of Australia's endangered animals. I learnt to animate in code here.",
         technologies: ["Python", "Pygame"],
         repository: "https://github.com/Some531/aussie-animal-rescue",
       },
       {
         title: "Marine Mayhem: Magma Meltdown",
         date: "2024",
-        summary: "Made a game that raises awareness of rising sea levels.",
+        summary:
+          "A multi-level story game raising awareness of the consequences of climate change.",
         technologies: ["Python", "Pygame"],
         repository: "https://github.com/Some531/marine-mayhem-magma-meltdown",
       },
@@ -95,13 +96,6 @@ export const projectPeriods: ProjectPeriod[] = [
           "A bomb defusal game that connects custom electronics to a software interface, including a capacitor-triggered mechanism that ends the game. Our team of four built it within the 50-hour deadline.",
         technologies: ["Python", "C++", "Arduino"],
         repository: "https://github.com/Some531/uqcs-hackathon",
-      },
-      {
-        title: "Loose Change",
-        date: "August 2026",
-        event: "Semi-finalists, UQIES Weekend of Startups Hackathon",
-        summary:
-          "A budgeting app for everyday people, with personalised recommendations.",
       },
     ],
   },
