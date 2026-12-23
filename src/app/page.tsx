@@ -1,13 +1,21 @@
+import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
+import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
+
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col justify-center px-6">
-      <p className="font-medium text-accent">Some531</p>
-      <h1 className="mt-3 text-5xl font-semibold tracking-tight sm:text-7xl">
-        Swornim Khatiwada
-      </h1>
-      <p className="mt-6 text-lg text-muted">
-        Electrical Engineering and Mathematics at the University of Queensland.
-      </p>
+    <main className="overflow-x-clip">
+      <Hero />
+      <div className="mx-auto max-w-5xl px-6">
+        <About />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Contact />
+      </div>
     </main>
   );
 }

@@ -28,8 +28,45 @@ body {
   outline-offset: 4px;
 }
 
+/* The line under the navbar that fills as you scroll. Browsers without
+   scroll-driven animations just show the normal border. */
+.scroll-wire {
+  display: none;
+}
+
+@keyframes charge {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-wire {
+      display: block;
+      transform-origin: left;
+      animation: charge linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Used by components/ui/Reveal.tsx */
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateX(-5rem);
+  }
+
+  [data-reveal="hidden"][data-from="right"] {
+    transform: translateX(5rem);
+  }
+
+  [data-reveal="shown"] {
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms ease-out;
   }
 }
